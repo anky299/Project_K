@@ -4,7 +4,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|images/|audio/|fonts/|favicon\\.svg|og-image\\.jpg|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ]
