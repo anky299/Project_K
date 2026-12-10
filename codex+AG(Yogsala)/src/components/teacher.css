@@ -1,0 +1,957 @@
+#khusi.teacher {
+  --teacher-ink: #352317;
+  --teacher-secondary: #58402e;
+  --teacher-accent: #834020;
+  --teacher-liner: #946c43;
+  --wash-color: 255, 239, 212;
+  --wash: 0;
+  position: relative;
+  isolation: isolate;
+  background: #fff1d6;
+  color: var(--teacher-ink);
+  content-visibility: visible;
+  contain: none;
+  overflow: clip;
+  padding: 0 0 clamp(55px, 7vw, 110px);
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+#khusi[data-light='false'] {
+  --teacher-ink: #fff3d9;
+  --teacher-secondary: #fff0d6;
+  --teacher-accent: #ffe0a2;
+  --teacher-liner: #efd5a6;
+  --wash-color: 37, 24, 20;
+}
+.teacher-sky,
+.teacher-sky i,
+.teacher:after,
+.teacher-night-edge {
+  position: absolute;
+  pointer-events: none;
+}
+.teacher-sky {
+  inset: 0;
+  background: #2a1b14;
+  z-index: -3;
+}
+.teacher-sky i {
+  inset: 0;
+  opacity: 0;
+}
+.teacher-sky i:nth-child(1) {
+  background: linear-gradient(124deg, #e8a0a8, #eeb6a4);
+}
+.teacher-sky i:nth-child(2) {
+  background: linear-gradient(120deg, #ffd9b8, #ffe2bd);
+}
+.teacher-sky i:nth-child(3) {
+  background:
+    radial-gradient(ellipse 54% 23% at 20% 12%, #ffd5a2 0%, transparent 86%),
+    linear-gradient(127deg, #ffe3be, #fff1d6 52%, #fae7c7);
+}
+.teacher:not([data-light]) .teacher-sky i:last-child {
+  opacity: 1;
+}
+.teacher:after {
+  content: '';
+  inset: 0;
+  background: var(--paper);
+  opacity: 0.32;
+  z-index: -1;
+  opacity: 0.35;
+}
+.teacher-night-edge {
+  inset: -1px 0 auto;
+  width: 100%;
+  height: clamp(30px, 4vw, 65px);
+  z-index: -1;
+}
+.teacher-wrap {
+  width: min(1240px, 88%);
+  margin: auto;
+}
+.teacher-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'photo title' 'photo chapters';
+  column-gap: clamp(42px, 7.5vw, 128px);
+  padding-top: clamp(95px, 8.8vw, 148px);
+  padding-bottom: clamp(38px, 5vw, 76px);
+  align-items: start;
+}
+.teacher-intro {
+  grid-area: title;
+  min-width: 0;
+  align-self: end;
+  margin-bottom: clamp(28px, 3vw, 50px);
+}
+.teacher-intro,
+.teacher-passage,
+.teacher-figure figcaption {
+  isolation: isolate;
+  position: relative;
+}
+.teacher-intro:before,
+.teacher-passage:before,
+.teacher-figure figcaption:before {
+  content: '';
+  position: absolute;
+  inset: -9px -15px;
+  z-index: -1;
+  border-radius: 12px;
+  box-shadow: 0 0 26px 16px rgb(var(--wash-color));
+  background: rgb(var(--wash-color));
+  opacity: var(--wash);
+  pointer-events: none;
+}
+#khusi .teacher-label,
+.teacher-tag {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 650;
+  font-style: normal;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teacher-accent);
+}
+.teacher-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.teacher-label > span {
+  display: block;
+  height: 1px;
+  width: 32px;
+  background: currentColor;
+  position: relative;
+}
+.teacher-label > span:after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  width: 5px;
+  height: 5px;
+  right: 0;
+  top: -2px;
+  transform: rotate(45deg);
+}
+#khusi h2 {
+  margin: 16px 0 0;
+}
+.teacher-figure {
+  grid-area: photo;
+  align-self: start;
+  margin: 0;
+  min-width: 0;
+  color: var(--teacher-secondary);
+}
+.teacher-stage {
+  width: 100%;
+  max-width: 506px;
+  aspect-ratio: 1.03;
+  position: relative;
+  perspective: 950px;
+  margin: auto;
+}
+.teacher-tilt {
+  position: absolute;
+  inset: 8% 14% 3%;
+  z-index: 3;
+  transform-style: preserve-3d;
+}
+.teacher-print,
+.teacher-breath {
+  position: absolute;
+  inset: 0;
+  border-radius: 52% 52% 3px 3px / 43% 43% 3px 3px;
+}
+.teacher-print {
+  padding: 6px;
+  border: 1px solid #8d623a;
+  background: #fff1d6;
+  box-shadow: 0 12px 26px -16px #55311e;
+}
+.teacher-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: inherit;
+}
+.teacher-breath {
+  inset: -6px;
+  border: 1px solid #b4854f;
+  transform-origin: 50% 68%;
+  animation: teacher-breathe 6s ease-in-out infinite alternate;
+}
+.teacher-sun-track,
+.teacher-beams,
+.teacher-wheel,
+.teacher-flowers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.teacher-sun {
+  position: absolute;
+  top: -1%;
+  left: 22%;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 48% 40%,
+    #fff6c9,
+    #ffd273 67%,
+    #f7ab47 98%
+  );
+  box-shadow: 0 0 65px 24px #ffbe4455;
+}
+.teacher-beams:before {
+  content: '';
+  position: absolute;
+  inset: -6% 4% 7%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -3deg at 50% 47%,
+    #ce852c88 0deg 0.22deg,
+    transparent 0.32deg 9deg
+  );
+  mask-image: radial-gradient(
+    ellipse at 50% 47%,
+    transparent 40%,
+    black 54%,
+    transparent 70%
+  );
+  animation: teacher-light 14s ease-in-out infinite alternate;
+}
+.teacher-wheel {
+  inset: -5% 0 4%;
+  color: #bd7718;
+  opacity: 0.25;
+}
+.teacher-wheel svg {
+  width: 100%;
+  height: 100%;
+  animation: teacher-spin 100s linear infinite;
+}
+.teacher-flowers {
+  z-index: 4;
+}
+.teacher-sprig {
+  position: absolute;
+  transform-origin: 15% 95%;
+  animation: teacher-sway 6s ease-in-out infinite alternate;
+}
+.sprig-a {
+  left: 0;
+  bottom: 4%;
+  width: 23%;
+  --lean: -15deg;
+}
+.sprig-b {
+  left: 7%;
+  bottom: 4%;
+  width: 15%;
+  --lean: 9deg;
+  animation-duration: 8s;
+}
+.sprig-c {
+  right: 0;
+  bottom: 17%;
+  width: 16%;
+  scale: -1 1;
+  --lean: -5deg;
+  animation-duration: 7s;
+}
+.teacher-blossom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: teacher-open 8s ease-in-out infinite alternate;
+}
+.teacher-seal {
+  position: absolute;
+  right: 5%;
+  bottom: 1%;
+  z-index: 5;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #923f29;
+  color: #fff0c9;
+  box-shadow: 0 3px 8px #55301b35;
+  transform: rotate(9deg);
+}
+.teacher-seal svg {
+  width: 100%;
+  height: 100%;
+}
+.teacher-seal circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+.teacher-seal-text {
+  animation: teacher-spin 85s linear infinite;
+  transform-origin: 50% 50%;
+}
+.teacher-seal text {
+  font: 600 7.3px var(--sans);
+  letter-spacing: 0.45px;
+  fill: currentColor;
+}
+.teacher-figure figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 8px;
+  width: min(91%, 410px);
+  margin: 22px auto 0;
+  padding: 0 4px;
+  font: 400 clamp(20px, 1.75vw, 25px)/1.45 var(--hand);
+  text-wrap: balance;
+}
+.teacher-figure figcaption svg {
+  flex: none;
+  width: 34px;
+  height: 31px;
+  align-self: start;
+  color: var(--teacher-accent);
+}
+.teacher-figure figcaption path,
+.teacher-quotation svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.teacher-chapters {
+  grid-area: chapters;
+  position: relative;
+  padding-left: 37px;
+}
+.teacher-thread {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 27px;
+  height: 100%;
+  overflow: visible;
+}
+.teacher-thread path {
+  stroke: var(--teacher-liner);
+  stroke-width: 1;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.64;
+}
+.teacher-chapter {
+  position: relative;
+  padding: 0 0 clamp(31px, 4vw, 66px);
+}
+.teacher-chapter:last-child {
+  padding-bottom: 0;
+}
+.teacher-marker {
+  position: absolute;
+  left: -32px;
+  top: 0;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #bb8546;
+  color: #44260f;
+}
+.teacher-arrived > .teacher-marker {
+  background: #ffd787;
+  box-shadow: 0 0 0 4px #dd993327;
+}
+.teacher-tag {
+  margin: 0 0 6px;
+  color: var(--teacher-accent);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+#khusi .teacher-chapter h3 {
+  font: 500 clamp(1.75rem, 3vw, 2.55rem)/1.25 var(--serif);
+  letter-spacing: 0;
+  margin: 0 0 10px;
+}
+.teacher-passage > p:last-child {
+  font-size: clamp(17px, 1.32vw, 18px);
+  line-height: 1.7;
+  color: var(--teacher-secondary);
+  max-width: 56ch;
+}
+.teacher-soft-ink {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  text-shadow: 0 0 1.7px var(--teacher-secondary);
+  opacity: 0;
+  pointer-events: none;
+}
+.teacher-prose {
+  position: relative;
+}
+.teacher-smoke {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  fill: none;
+  stroke: var(--teacher-liner);
+  stroke-width: 1;
+  opacity: 0.29;
+  pointer-events: none;
+}
+@keyframes teacher-focus {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.teacher-quotation {
+  text-align: center;
+  position: relative;
+  padding: clamp(60px, 7vw, 105px) 0 clamp(44px, 5vw, 78px);
+  isolation: isolate;
+}
+.teacher-quotation:before,
+.teacher-method:before,
+.teacher-end:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b28a60 20% 80%, transparent);
+}
+.teacher-quotation > span {
+  font: 500 clamp(110px, 13vw, 170px)/1 var(--serif);
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  color: #b4232a;
+  opacity: 0.12;
+  z-index: -1;
+  transform: translateX(-50%);
+}
+#khusi .teacher-quotation blockquote {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  color: #b4232a;
+  font: 500 clamp(1.6rem, 3vw, 2.4rem)/1.35 var(--serif);
+  max-width: 30ch;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.teacher-word {
+  display: inline-block;
+}
+.teacher-quotation svg {
+  width: clamp(100px, 16vw, 200px);
+  margin: 14px auto 0;
+  color: #98551e;
+  height: 12px;
+}
+.teacher-record,
+.teacher-method,
+.teacher-end {
+  position: relative;
+  color: #352317;
+  --teacher-accent: #834020;
+}
+
+.teacher-record > .teacher-label,
+.teacher-method > .teacher-label {
+  justify-content: center;
+}
+.teacher-stamps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 920px;
+  margin: 34px auto 0;
+}
+.teacher-stamp-slot {
+  text-align: center;
+  --ink: #833f2d;
+  --angle: -4deg;
+  position: relative;
+}
+.teacher-stamp-slot:nth-child(even) {
+  --angle: 4deg;
+  --ink: #425b42;
+}
+.teacher-stamp {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-direction: column;
+  margin: 0 auto;
+  width: clamp(104px, 11.2vw, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  transform: rotate(var(--angle));
+  transition: transform 0.24s ease;
+  isolation: isolate;
+}
+.teacher-stamp:before,
+.teacher-stamp:after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.teacher-stamp:before {
+  inset: 4px;
+  border: 1px dashed currentColor;
+  opacity: 0.65;
+}
+.teacher-stamp:after {
+  inset: 8px;
+  border: 1px solid currentColor;
+  opacity: 0.65;
+}
+.teacher-stamp svg {
+  width: 22%;
+  height: auto;
+  stroke-width: 1.35;
+}
+.teacher-stamp strong {
+  font: 600 clamp(12px, 1.2vw, 16px)/1.25 var(--sans);
+  width: 77%;
+  text-wrap: balance;
+}
+.teacher-stamp-slot:is(:hover, :focus-within, [data-active='true'])
+  .teacher-stamp {
+  transform: rotate(calc(var(--angle) * -1)) scale(1.035);
+}
+.teacher-detail {
+  font: 400 16px/1.5 var(--sans);
+  color: #59412e;
+  opacity: 0;
+  transition: opacity 0.16s;
+  margin: 11px auto 0;
+  max-width: 23ch;
+}
+.teacher-stamp-slot:is(:hover, :focus-within, [data-active='true'])
+  .teacher-detail {
+  opacity: 1;
+}
+.teacher-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 940px;
+  margin: 30px auto clamp(45px, 6vw, 90px);
+  text-align: center;
+}
+.teacher-totals > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: end;
+  gap: 7px;
+}
+.teacher-totals > div + div {
+  border-left: 1px solid #b991674f;
+}
+.teacher-totals dd {
+  position: relative;
+  width: min(100%, clamp(100px, 13vw, 190px));
+  font: 600 clamp(38px, 4.2vw, 68px)/1.35 var(--serif);
+  font-variant-numeric: tabular-nums;
+  padding: 20px 4px 0;
+  margin: 0;
+}
+.teacher-totals dd > svg:first-child {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  color: #88532c;
+}
+.teacher-arc {
+  position: absolute;
+  inset: -4% -2%;
+  width: 104%;
+  height: 106%;
+  fill: none;
+  stroke: #a27840;
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+.teacher-arc path {
+  stroke-dasharray: 1;
+}
+.teacher-totals dt {
+  color: #634a36;
+  font-size: 16px;
+}
+.teacher-method {
+  padding: clamp(38px, 4vw, 68px) 0;
+}
+.teacher-method ul {
+  display: flex;
+  gap: 28px;
+  align-items: start;
+  justify-content: space-around;
+  list-style: none;
+  margin: 27px auto 0;
+  padding: 0;
+}
+.teacher-method li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font: 500 clamp(19px, 1.85vw, 26px)/1.38 var(--serif);
+}
+.teacher-method li svg {
+  width: 31px;
+  height: 31px;
+  color: #536744;
+  flex: none;
+  stroke-width: 1.3;
+}
+.teacher-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: clamp(36px, 4vw, 64px);
+}
+#khusi .teacher-end h3 {
+  font: 500 clamp(34px, 4.2vw, 64px)/1.2 var(--serif);
+  letter-spacing: 0;
+}
+.teacher-end > div {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.teacher-end .btn {
+  font: 650 15px/1.45 var(--sans);
+  padding: 13px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50px;
+}
+.teacher-chat {
+  background: #384e34;
+  color: #fff4de;
+  border: 1px solid #384e34;
+}
+.teacher-trial {
+  background: transparent;
+  color: #4f3424;
+  border: 1px solid #865b38;
+}
+@keyframes teacher-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes teacher-light {
+  to {
+    transform: rotate(5deg);
+    opacity: 0.65;
+  }
+}
+@keyframes teacher-sway {
+  from {
+    transform: rotate(var(--lean));
+  }
+  to {
+    transform: rotate(calc(var(--lean) + 4deg));
+  }
+}
+@keyframes teacher-open {
+  from {
+    transform: scale(0.91);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes teacher-breathe {
+  to {
+    transform: scale(1.03);
+  }
+}
+@keyframes teacher-arrive {
+  from {
+    transform: translateY(12px);
+    opacity: 0.98;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes teacher-ink {
+  from {
+    transform: scale(1.3);
+    opacity: 0.1;
+  }
+  72% {
+    transform: scale(0.97);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes teacher-ink-ring {
+  from {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes teacher-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .teacher-arrived .teacher-soft-ink {
+    animation: teacher-focus 0.6s both;
+  }
+  .teacher-arrived .teacher-passage {
+    animation: teacher-arrive 0.65s both;
+  }
+  .teacher-arrived .teacher-tag {
+    animation: teacher-arrive 0.8s both;
+  }
+  .teacher-arrived.teacher-stamp-slot {
+    animation: teacher-ink 0.5s both;
+  }
+  .teacher-arrived.teacher-stamp-slot:before {
+    content: '';
+    position: absolute;
+    width: clamp(104px, 11.2vw, 150px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    border: 1px solid var(--ink);
+    animation: teacher-ink-ring 0.65s both;
+    pointer-events: none;
+  }
+  .teacher-arrived figcaption path,
+  .teacher-arrived.teacher-method :is(path, line, polyline, circle) {
+    stroke-dasharray: 1;
+    animation: teacher-stroke 1.15s both;
+  }
+}
+#khusi:not([data-running='true']) *,
+#khusi:not([data-running='true']) :before {
+  animation-play-state: paused !important;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .teacher-figure {
+    position: sticky;
+    top: clamp(82px, 11vh, 140px);
+  }
+}
+@media (max-width: 1023px) {
+  .teacher-wrap {
+    width: min(88%, 700px);
+  }
+  .teacher-story {
+    grid-template-columns: 100%;
+    grid-template-areas: 'title' 'photo' 'chapters';
+    padding-top: 72px;
+  }
+  .teacher-intro {
+    margin-bottom: 20px;
+  }
+  .teacher-figure {
+    width: min(100%, 450px);
+    margin: 0 auto 38px;
+  }
+  .teacher-chapters {
+    padding-left: 34px;
+  }
+  .teacher-chapter {
+    padding-bottom: 36px;
+  }
+  .teacher-end {
+    flex-direction: column;
+    align-items: start;
+  }
+  .teacher-method ul {
+    gap: 18px;
+  }
+  .teacher-method li {
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .teacher-wrap {
+    width: 87%;
+  }
+  .teacher-story {
+    padding-top: 56px;
+  }
+  .teacher-intro {
+    margin-bottom: 25px;
+  }
+  .teacher-stage {
+    aspect-ratio: 1.04;
+  }
+  .teacher-figure figcaption {
+    width: 98%;
+    margin-top: 17px;
+  }
+  .teacher-sprig.sprig-a {
+    width: 23%;
+  }
+  .teacher-seal {
+    width: 24%;
+    right: 4%;
+  }
+  .teacher-stamps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .teacher-detail {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .teacher-stamp {
+    width: 115px;
+  }
+  .teacher-arrived.teacher-stamp-slot:before {
+    width: 115px;
+  }
+  .teacher-method ul {
+    display: grid;
+    justify-content: start;
+    gap: 20px;
+  }
+  .teacher-method li {
+    gap: 13px;
+  }
+  .teacher-method > .teacher-label {
+    justify-content: start;
+  }
+  .teacher-end > div {
+    display: grid;
+  }
+  .teacher-end .btn {
+    font-size: 14px;
+  }
+  .teacher-totals {
+    gap: 3px;
+  }
+  .teacher-totals dt {
+    font-size: 14px;
+  }
+  .teacher-totals dd {
+    width: min(100%, 104px);
+    font-size: 34px;
+  }
+  .teacher-chapter h3 {
+    font-size: 29px;
+  }
+}
+html[lang='hi'] #khusi {
+  font-family: Hind, var(--sans);
+}
+html[lang='hi'] #khusi :is(h2, h3, blockquote, .teacher-method li) {
+  font-family: 'Tiro Devanagari Hindi', var(--serif);
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+html[lang='hi']
+  #khusi
+  :is(
+    .teacher-label,
+    .teacher-tag,
+    .teacher-stamp strong,
+    .teacher-detail,
+    .btn
+  ) {
+  font-family: Hind, var(--sans);
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+html[lang='hi'] #khusi .teacher-chapter p {
+  line-height: 1.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  #khusi.teacher * {
+    animation: none !important;
+    transition: none !important;
+  }
+  #khusi.teacher .teacher-stamp {
+    transform: rotate(var(--angle));
+  }
+  #khusi.teacher .teacher-sky i:last-child {
+    opacity: 1;
+  }
+  #khusi.teacher .teacher-end .btn {
+    translate: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .teacher-end .magnetic {
+    translate: none !important;
+  }
+}
+
+/* Mobile Meet Khusi */
+@media (max-width: 767px) {
+  .teacher-figure {
+    max-width: 80%;
+    margin-inline: auto;
+  }
+  .teacher-seal {
+    width: 84px;
+  }
+  .teacher-stamps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .teacher-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .teacher-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+}
